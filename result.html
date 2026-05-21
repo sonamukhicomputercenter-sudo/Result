@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonamukhi Computer Training Centre Result</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#dbeafe,#bfdbfe);
+    margin:0;
+    padding:0;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:white;
+    margin:50px auto;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0px 0px 15px rgba(0,0,0,0.2);
+    text-align:center;
+}
+
+h1{
+    color:#1d4ed8;
+    margin-bottom:5px;
+}
+
+h2{
+    color:#374151;
+    margin-top:0;
+    font-size:20px;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    font-size:18px;
+    border:2px solid #93c5fd;
+    border-radius:10px;
+    margin-top:20px;
+}
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    font-size:18px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1e40af;
+}
+
+.result{
+    margin-top:25px;
+    padding:20px;
+    border-radius:10px;
+    display:none;
+}
+
+.pass{
+    background:#dcfce7;
+    color:#166534;
+}
+
+.fail{
+    background:#fee2e2;
+    color:#991b1b;
+}
+
+.error{
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.footer{
+    margin-top:25px;
+    color:gray;
+    font-size:14px;
+}
+
+.total{
+    margin-top:15px;
+    font-weight:bold;
+    color:#111827;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>সোনামুখী কম্পিউটার ট্রেনিং সেন্টার</h1>
+
+<h2>সোনামুখী রথতলা</h2>
+
+<div class="total">
+মোট পরীক্ষার্থী: <span id="totalStudents"></span>
+</div>
+
+<input type="text" id="rollInput" placeholder="Roll Number লিখুন">
+
+<br>
+
+<button onclick="checkResult()">Result দেখুন</button>
+
+<div id="resultBox" class="result"></div>
+
+<div class="footer">
+Developed by :-  SCTI Rathtala 
+</div>
+
+</div>
+
+<script>
+
+const students = [
+
+{ roll:"101", name:"Barsha Mondal ", marks:28 },
+
+{ roll:"102", name:"Kabita Mandal", marks:26 },
+
+{ roll:"103", name:"Bristi Bhandari", marks:24 },
+
+{ roll:"104", name:"Akash Kapuri", marks:37 },
+
+{ roll:"105", name:"Chinmoy Pal", marks:39 },
+
+{ roll:"106", name:"Arna Pal", marks:37 },
+
+{ roll:"107", name:"Sourav Das", marks:39 },
+
+{ roll:"108", name:"Rahul Deb Dutta", marks:66 },
+
+{ roll:"109", name:"Susmita Ghosh (3rd) ", marks:75 },
+{ roll:"110", name:"Aradhya Sen", marks:61},
+{ roll:"111", name:"Arup Karak", marks:57},
+{ roll:"112", name:"Subho Ghosh", marks:22 },
+{ roll:"113", name:"Kartick Das", marks:37},
+{ roll:"114", name:"Papri Das", marks:26 },
+{ roll:"115", name:"Lipi Biswas", marks:31 },
+{ roll:"116", name:"Mousumi Haldar", marks:69 },
+{ roll:"117", name:"Rekha Murmu", marks:40 },
+{ roll:"118", name:"Mohana Mallick", marks:38},
+{ roll:"119", name:"Nilima Singha", marks:23 },
+{ roll:"120", name:"Surya Ghosh", marks:32 },
+{ roll:"121", name:"Paritosh Das", marks:19 },
+{ roll:"122", name:"Sujoy Biswas", marks:27 },
+{ roll:"123", name:"Antar Das", marks:17 },
+{ roll:"124", name:"Pappu Das", marks:22 },
+{ roll:"125", name:"Payel Ghosh", marks:32 },
+{ roll:"126", name:"Rubina Khatun", marks:55 },
+{ roll:"127", name:"Rick Paramanik (2nd) ", marks:78 },
+{ roll:"128", name:"Subhadip Ghosh", marks:35 },
+{ roll:"129", name:"Tithi Ghosh", marks:21 },
+{ roll:"130", name:"Arghyadip Mal", marks:70 },
+{ roll:"131", name:"Akash Mal", marks:57 },
+{ roll:"132", name:"Riku Ghosh", marks:20 },
+{ roll:"133", name:"Barsha Mandal (1st) ", marks:83 },
+{ roll:"134", name:"Basanti Saha", marks:58 },
+{ roll:"135", name:"Soheli Majhi", marks:52},
+{ roll:"136", name:"Dipti Mandal", marks:72},
+
+
+
+];
+
+document.getElementById("totalStudents").innerText = students.length;
+
+function checkResult(){
+
+let roll = document.getElementById("rollInput").value.trim();
+
+let resultBox = document.getElementById("resultBox");
+
+let student = students.find(s => s.roll === roll);
+
+if(student){
+
+let resultStatus = "";
+let resultClass = "";
+
+if(student.marks >= 30){
+
+resultStatus = "PASS";
+resultClass = "pass";
+
+}else{
+
+resultStatus = "FAIL";
+resultClass = "fail";
+
+}
+
+resultBox.style.display = "block";
+
+resultBox.className = "result " + resultClass;
+
+resultBox.innerHTML = `
+
+<h2>${resultStatus}</h2>
+
+<p><strong>নাম:</strong> ${student.name}</p>
+
+<p><strong>Roll Number:</strong> ${student.roll}</p>
+
+<p><strong>Percentage:</strong> ${student.marks}%</p>
+
+`;
+
+}else{
+
+resultBox.style.display = "block";
+
+resultBox.className = "result error";
+
+resultBox.innerHTML = `
+
+<h2>Result Not Found</h2>
+
+<p>ভুল Roll Number দিয়েছেন</p>
+
+`;
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
